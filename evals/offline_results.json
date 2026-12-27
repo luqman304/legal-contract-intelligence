@@ -1,0 +1,102 @@
+{
+ "baseline": {
+  "accuracy": 0.7983870967741935,
+  "decisions": 372,
+  "recall": 0.6717948717948717,
+  "precision": 0.8733333333333333,
+  "ci95": [
+   0.7394736842105263,
+   0.8536585365853658
+  ],
+  "by_language": {
+   "en": {
+    "accuracy": 0.7348484848484849,
+    "decisions": 264,
+    "recall": 0.5902777777777778,
+    "precision": 0.8173076923076923
+   },
+   "fr": {
+    "accuracy": 0.9537037037037037,
+    "decisions": 108,
+    "recall": 0.9019607843137255,
+    "precision": 1.0
+   }
+  },
+  "by_type": {
+   "assignment": {
+    "accuracy": 0.9047619047619048,
+    "decisions": 42,
+    "recall": 0.8518518518518519,
+    "precision": 1.0
+   },
+   "audit_rights": {
+    "accuracy": 0.723404255319149,
+    "decisions": 47,
+    "recall": 0.1875,
+    "precision": 0.6
+   },
+   "governing_law": {
+    "accuracy": 0.86,
+    "decisions": 50,
+    "recall": 0.7586206896551724,
+    "precision": 1.0
+   },
+   "insurance": {
+    "accuracy": 0.8979591836734694,
+    "decisions": 49,
+    "recall": 0.8260869565217391,
+    "precision": 0.95
+   },
+   "liability_cap": {
+    "accuracy": 0.717391304347826,
+    "decisions": 46,
+    "recall": 0.6129032258064516,
+    "precision": 0.9047619047619048
+   },
+   "penalties": {
+    "accuracy": 0.8936170212765957,
+    "decisions": 47,
+    "recall": 0.84,
+    "precision": 0.9545454545454546
+   },
+   "renewal": {
+    "accuracy": 0.7619047619047619,
+    "decisions": 42,
+    "recall": 0.4,
+    "precision": 0.8571428571428571
+   },
+   "termination_convenience": {
+    "accuracy": 0.6326530612244898,
+    "decisions": 49,
+    "recall": 0.6206896551724138,
+    "precision": 0.6
+   }
+  }
+ },
+ "retrieval": {
+  "bm25": {
+   "recall@1": 0.7794871794871795,
+   "recall@3": 0.9025641025641026,
+   "recall@5": 0.9179487179487179,
+   "recall@8": 0.9487179487179487,
+   "queries": 195,
+   "median_ms": 14.1
+  },
+  "dense": {
+   "recall@1": 0.5076923076923077,
+   "recall@3": 0.6615384615384615,
+   "recall@5": 0.7487179487179487,
+   "recall@8": 0.8,
+   "queries": 195,
+   "median_ms": 16.1
+  },
+  "hybrid": {
+   "recall@1": 0.717948717948718,
+   "recall@3": 0.9025641025641026,
+   "recall@5": 0.9179487179487179,
+   "recall@8": 0.9333333333333333,
+   "queries": 195,
+   "median_ms": 31.2
+  }
+ }
+}

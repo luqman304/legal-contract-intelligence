@@ -1,0 +1,627 @@
+{
+ "fr01": {
+  "title": "Code des transports, Annexe à l'article D4451-2",
+  "ambiguous": [
+   "assignment"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 17\nIndemnités pour pertes et avaries\nDéclaration de ",
+     "nt égal au produit du nombre de tonnes chargées par 152,5 €."
+    ],
+    [
+     "Article 18\nIndemnisation pour retard à la livraison\nEn cas d",
+     "indemnisées conformément aux dispositions de l'article 17.1."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "Article 8\nRésiliation du contrat\nLa résiliation du contrat a",
+     "ue par le contrat initial pour la période restant à couvrir."
+    ]
+   ],
+   "insurance": [
+    [
+     "Article 9\nAssurances\nL'entrepreneur de transport, responsabl",
+     "sabilité au niveau des limitations prévues à l'article 17.1."
+    ]
+   ],
+   "penalties": [
+    [
+     "Article 8\nRésiliation du contrat\nLa résiliation du contrat a",
+     "ue par le contrat initial pour la période restant à couvrir."
+    ]
+   ]
+  }
+ },
+ "fr02": {
+  "title": "Code des transports, Annexe à l'article D4451-3",
+  "ambiguous": [
+   "assignment",
+   "termination_convenience"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 11\nDéfaillance du donneur d'ordre\n11.1. Défaut de re",
+     "dessus ne peut excéder l'indemnité définie à l'article 11.2."
+    ],
+    [
+     "Article 18\nIndemnités pour pertes et avaries\nDéclaration de ",
+     "nt égal au produit du nombre de tonnes chargées par 152,5 €."
+    ],
+    [
+     "Article 19\nIndemnisation pour retard à la livraison\nEn cas d",
+     "indemnisées conformément aux dispositions de l'article 18.1."
+    ]
+   ],
+   "insurance": [
+    [
+     "Article 6\nAssurances\nL'entrepreneur de transport, responsabl",
+     "sabilité au niveau des limitations prévues à l'article 18.1."
+    ]
+   ],
+   "penalties": [
+    [
+     "Article 11\nDéfaillance du donneur d'ordre\n11.1. Défaut de re",
+     "dessus ne peut excéder l'indemnité définie à l'article 11.2."
+    ]
+   ]
+  }
+ },
+ "fr03": {
+  "title": "Code des transports, CONTRAT COMMERCIAL",
+  "ambiguous": [
+   "liability_cap",
+   "penalties"
+  ],
+  "spans": {
+   "termination_convenience": [
+    [
+     "Article 9\nDurée du contrat\nVariante n° 1 : contrat à durée d",
+     "ent mettre fin au contrat sans préavis en cas de manquements graves ou répétés de l'une ou de l'autre à ses obligations."
+    ]
+   ],
+   "insurance": [
+    [
+     "10.1. Assurance du (ou des) véhicule (s) (art. 9-1 du contra",
+     "ntre tous les risques afférents à la circulation automobile."
+    ],
+    [
+     "10.2. Assurance vol et incendie (art. 9-2 du contrat type).\n",
+     "ncendie les matériels ou les engins tractés lui appartenant."
+    ],
+    [
+     "10.3. Responsabilité à l'égard des marchandises transportées",
+     "ntant des dommages allégués sur le prix des services rendus."
+    ],
+    [
+     "10.4. Assurance de responsabilité civile (art. 9-3 du contra",
+     "e assurance couvrant sa responsabilité de chef d'entreprise."
+    ]
+   ]
+  }
+ },
+ "fr04": {
+  "title": "Code des transports, Annexe IX",
+  "ambiguous": [
+   "assignment",
+   "renewal"
+  ],
+  "spans": {
+   "termination_convenience": [
+    [
+     "14.2. Chacune des parties peut y mettre un terme par l'envoi",
+     "es, sans pouvoir excéder une durée maximale de six (6) mois."
+    ]
+   ],
+   "penalties": [
+    [
+     "13.6. Tout retard dans le paiement entraîne de plein droit, ",
+     "n, de tout autre dommage résultant directement de ce retard."
+    ]
+   ],
+   "insurance": [
+    [
+     "Article 11\nAssurances\n11.1. Assurance automobile\nLe sous-tra",
+     "a voie publique conformément à la réglementation en vigueur."
+    ],
+    [
+     "11.3. Assurance responsabilité\nLe sous-traitant souscrit une",
+     "s contrats types en vigueur ou de conventions particulières."
+    ],
+    [
+     "11.4. Le sous-traitant fournit une attestation relative aux ",
+     "ion du contrat et à tout moment à la demande de l'opérateur."
+    ]
+   ]
+  }
+ },
+ "fr05": {
+  "title": "Code des transports, Annexe à l'article D4451-4",
+  "ambiguous": [
+   "assignment"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 16\nIndemnités pour pertes et avaries-Déclaration de ",
+     "ansport intermodale ne peut dépasser mille cinq cents euros."
+    ],
+    [
+     "Article 17\nIndemnisation pour retard à la livraison\nHors cas",
+     "t indemnisées conformément aux dispositions de l'article 16."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "Article 10\nDéfaillance du donneur d'ordre\n10.1. Désaffrèteme",
+     "moyen, sans pouvoir dépasser 40 % du prix de fret principal."
+    ],
+    [
+     "Article 11\nDéfaillance du transporteur au chargement\n11.1. D",
+     "moyen, sans pouvoir dépasser 30 % du prix de fret principal."
+    ],
+    [
+     "Article 20\nDurée et résiliation du contrat\n20.1. Dans le cas",
+     " de préavis, les parties maintiennent l'économie du contrat."
+    ]
+   ],
+   "penalties": [
+    [
+     "Article 15\nModalités de paiement\nLa rémunération du transpor",
+     "n, de tout autre dommage résultant directement de ce retard."
+    ]
+   ]
+  }
+ },
+ "fr06": {
+  "title": "Code des transports, Annexe VII",
+  "ambiguous": [
+   "renewal"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 12 Défaillance totale ou partielle du donneur d'ordr",
+     "onneur d'ordre ne peut excéder le prix du transport convenu."
+    ],
+    [
+     "Article 13 Défaillance totale ou partielle du transporteur a",
+     "e transporteur ne peut excéder le prix du transport convenu."
+    ],
+    [
+     "Article 14 Annulation du transport\nL'annulation du transport",
+     " indemnité qui ne peut excéder le prix du transport convenu."
+    ],
+    [
+     "Article 21 Indemnisation pour pertes et avaries-Déclaration ",
+     "lus tard au moment de la conclusion du contrat de transport."
+    ],
+    [
+     "23.1. Délai d'acheminement Le délai d'acheminement comprend ",
+     "t indemnisées conformément aux dispositions de l'article 21."
+    ],
+    [
+     "Article 24 Prescription\nConformément aux dispositions de l'a",
+     "r où la marchandise a été remise ou offerte au destinataire."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "Article 25 Durée du contrat de transport, reconduction et ré",
+     "commandée avec avis de réception de résiliation de celui-ci."
+    ]
+   ],
+   "penalties": [
+    [
+     "Article 18 Modalités de paiement\n18.1. Le paiement du prix d",
+     "omptant avant l'exécution de toute nouvelle opération. 18.6."
+    ]
+   ],
+   "insurance": [
+    [
+     "La validité de la déclaration de valeur est subordonnée au p",
+     "'être en cas de dol ou de faute inexcusable du transporteur."
+    ]
+   ]
+  }
+ },
+ "fr07": {
+  "title": "Code des transports, Annexe VI",
+  "ambiguous": [
+   "penalties"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 9\nRetard du transporteur\nIl incombe au transporteur ",
+     "emnité qui ne peut excéder le double du prix de la desserte."
+    ],
+    [
+     "Article 13\nIndemnisation pour pertes et avaries\nLe transport",
+     " déclarée par le donneur d'ordre conformément à l'article 3."
+    ],
+    [
+     "Article 14\nIndemnisation pour retard à la livraison\nIl y a r",
+     "aration au plafond de l'indemnité fixé à l'alinéa précédent."
+    ]
+   ],
+   "insurance": [
+    [
+     "Article 15\nAssurances\nLe transporteur s'engage à souscrire u",
+     "it, à tout moment, justifier l'existence de cette assurance."
+    ]
+   ]
+  }
+ },
+ "fr08": {
+  "title": "Code des transports, Annexe I",
+  "ambiguous": [
+   "assignment"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 15\nÉvénement ou incident en cours de service\nSi, au ",
+     " délais supplémentaires ne donnent pas lieu à indemnisation."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "Article 11\nRésiliation du contrat de transport\nLorsque, avan",
+     "'ordre a droit au remboursement immédiat des sommes versées."
+    ]
+   ],
+   "penalties": [
+    [
+     "Article 11\nRésiliation du contrat de transport\nLorsque, avan",
+     "'ordre a droit au remboursement immédiat des sommes versées."
+    ]
+   ]
+  }
+ },
+ "fr09": {
+  "title": "Code des transports, Annexe à l'article D1432-3",
+  "ambiguous": [
+   "insurance",
+   "renewal"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "13.2.1. Pertes et avaries de la marchandise.\nLa réparation d",
+     "chandise de l'envoi exprimé en tonnes multiplié par 5 000 €."
+    ],
+    [
+     "Article 14\nPrescription\nToutes les actions auxquelles le con",
+     "r où la marchandise a été remise ou offerte au destinataire."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "15.2. Chacune des parties peut y mettre un terme par l'envoi",
+     "es, sans pouvoir excéder une durée maximale de six (6) mois."
+    ]
+   ],
+   "penalties": [
+    [
+     "12.2. La compensation unilatérale du montant des dommages al",
+     "recouvrement doivent obligatoirement figurer sur la facture."
+    ]
+   ]
+  }
+ },
+ "fr10": {
+  "title": "Code des transports, Annexe II",
+  "ambiguous": [
+   "renewal"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 13\nDéfaillance totale ou partielle du donneur d'ordr",
+     "onneur d'ordre ne peut excéder le prix du transport convenu."
+    ],
+    [
+     "14.2. Défaillance :\nEn cas de préjudice prouvé résultant de ",
+     "onneur d'ordre ne peut excéder le prix du transport convenu."
+    ],
+    [
+     "Article 15\nAnnulation du transport\nL'annulation du transport",
+     " indemnité qui ne peut excéder le prix du transport convenu."
+    ],
+    [
+     "Article 22\nIndemnisation pour pertes et avaries. – Déclarati",
+     "ids brut de l'envoi exprimé en tonnes multiplié par 3 200 €."
+    ],
+    [
+     "22.5. Perte et/ou avarie d'une UTI\nEn cas de perte ou d'avar",
+     "ue au titre de la perte et/ou de l'avarie de la marchandise."
+    ],
+    [
+     "24.3. Indemnisation pour retard à la livraison\nEn cas de pré",
+     "é reste due dans les conditions définies au présent article."
+    ],
+    [
+     "Article 25\nPrescription\nToutes les actions nées du contrat d",
+     "r où la marchandise a été remise ou offerte au destinataire."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "26.2. Chacune des parties peut y mettre un terme par l'envoi",
+     "es, sans pouvoir excéder une durée maximale de six (6) mois."
+    ]
+   ],
+   "penalties": [
+    [
+     "19.2. La compensation unilatérale du montant des dommages al",
+     "n, de tout autre dommage résultant directement de ce retard."
+    ]
+   ]
+  }
+ },
+ "fr11": {
+  "title": "Code des transports, Annexe V",
+  "ambiguous": [
+   "penalties",
+   "renewal"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 13\nDéfaillance totale ou partielle du donneur d'ordr",
+     "par le donneur d'ordre ne peut excéder le prix du transport."
+    ],
+    [
+     "Article 20\nIndemnisation pour pertes et avaries\nDéclaration ",
+     "ompte, pour autant consommable, ou en interdit le sauvetage."
+    ],
+    [
+     "21.3. Indemnisation pour retard à la livraison.\nEn cas de pr",
+     "ées conformément aux dispositions de l'article 20 ci-dessus."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "23.2. Chacune des parties peut y mettre un terme par l'envoi",
+     "es, sans pouvoir excéder une durée maximale de six (6) mois."
+    ]
+   ]
+  }
+ },
+ "fr12": {
+  "title": "Code des transports, Annexe VIII",
+  "ambiguous": [
+   "renewal"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 19\nPrescription\nLes actions nées du contrat sont pre",
+     "tinataire ou à compter du jour où le dommage a été constaté."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "18.2. Chacune des parties peut y mettre un terme par l'envoi",
+     "es, sans pouvoir excéder une durée maximale de six (6) mois."
+    ]
+   ],
+   "penalties": [
+    [
+     "17.2. Tout retard dans le paiement entraîne de plein droit, ",
+     "n, de tout autre dommage résultant directement de ce retard."
+    ]
+   ]
+  }
+ },
+ "fr13": {
+  "title": "Code des transports, Annexe IV",
+  "ambiguous": [
+   "renewal"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "22.2. Indemnisation pour retard à la livraison.\nSauf cas de ",
+     "tions annexes et/ou complémentaires et frais divers exclus)."
+    ],
+    [
+     "Article 23\nPrescription\nConformément aux dispositions de l'a",
+     "r où la marchandise a été remise ou offerte au destinataire."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "24.2. Chacune des parties peut y mettre un terme par l'envoi",
+     "es, sans pouvoir excéder une durée maximale de six (6) mois."
+    ]
+   ],
+   "penalties": [
+    [
+     "Article 13\nDéfaillance totale ou partielle du donneur d'ordr",
+     "les frais de consultation engagés et acquittés par celui-ci."
+    ],
+    [
+     "Article 14\nDéfaillance du transporteur au chargement entraîn",
+     "u transport, hors prestations annexes et/ou complémentaires."
+    ],
+    [
+     "18.2. La compensation unilatérale du montant des dommages al",
+     "n, de tout autre dommage résultant directement de ce retard."
+    ]
+   ]
+  }
+ },
+ "fr14": {
+  "title": "Code des transports, Annexe III",
+  "ambiguous": [
+   "renewal"
+  ],
+  "spans": {
+   "liability_cap": [
+    [
+     "Article 14\nDéfaillance totale ou partielle du donneur d'ordr",
+     "n représentant ne peut excéder le prix du transport convenu."
+    ],
+    [
+     "15.2. Défaillance\nEn cas de préjudice prouvé résultant de la",
+     "n représentant ne peut excéder le prix du transport convenu."
+    ],
+    [
+     "Article 16\nAnnulation du transport.\nL'annulation du transpor",
+     " indemnité qui ne peut excéder le prix du transport convenu."
+    ],
+    [
+     "Article 23\nIndemnisation pour pertes, avaries, pollution de ",
+     "ées ou polluées, sans toutefois dépasser 80 000 € par envoi."
+    ],
+    [
+     "23.5. Perte et/ou avarie d'une UTI En cas de perte ou d'avar",
+     "ue au titre de la perte et/ou de l'avarie de la marchandise."
+    ],
+    [
+     "Article 24\nDommages autres qu'à la marchandise transportée.\n",
+     "agnie notoirement solvable, un montant maximal de 300 000 €."
+    ],
+    [
+     "Article 26\nPrescription.\nToutes les actions nées du contrat ",
+     "été remise ou offerte au destinataire ou à son représentant."
+    ]
+   ],
+   "termination_convenience": [
+    [
+     "27.2. Chacune des parties peut y mettre un terme par l'envoi",
+     "es, sans pouvoir excéder une durée maximale de six (6) mois."
+    ]
+   ],
+   "penalties": [
+    [
+     "20.2. La compensation unilatérale du montant des dommages al",
+     "n, de tout autre dommage résultant directement de ce retard."
+    ]
+   ],
+   "insurance": [
+    [
+     "Article 24\nDommages autres qu'à la marchandise transportée.\n",
+     "agnie notoirement solvable, un montant maximal de 300 000 €."
+    ]
+   ]
+  }
+ },
+ "fr15": {
+  "title": "CCAG Fournitures courantes et services",
+  "ambiguous": [
+   "liability_cap",
+   "assignment",
+   "audit_rights"
+  ],
+  "spans": {
+   "termination_convenience": [
+    [
+     "Article 42\nRésiliation pour motif d’intérêt général\nLorsque ",
+     "tulaire ait à présenter une demande\nparticulière à ce titre."
+    ]
+   ],
+   "penalties": [
+    [
+     "Article 14\nPénalités\n14.1. Pénalités pour retard :\n14.1.1. S",
+     " l’ensemble inutilisable ;\nR = le nombre de jours de retard."
+    ],
+    [
+     "14.1.2. Le montant total des pénalités de retard ne peut exc",
+     "s du marché, de\nla tranche considérée ou du bon de commande."
+    ],
+    [
+     "14.1.3 Le titulaire est exonéré des pénalités dont le montan",
+     "lités pour indisponibilité dans les marchés de maintenance :"
+    ]
+   ],
+   "insurance": [
+    [
+     "Article 9\nAssurances\n9.1. Le titulaire doit contracter les a",
+     "dents ou de dommages causés par l’exécution des prestations."
+    ]
+   ]
+  }
+ },
+ "fr16": {
+  "title": "CCAG Prestations intellectuelles",
+  "ambiguous": [
+   "liability_cap",
+   "assignment",
+   "audit_rights"
+  ],
+  "spans": {
+   "termination_convenience": [
+    [
+     "39.3. La résiliation du marché ne fait pas obstacle à l’exer",
+     "tulaire ait à présenter une demande\nparticulière à ce titre."
+    ]
+   ],
+   "penalties": [
+    [
+     "Article 14\nPénalités\n14.1. Pénalités pour retard :\n14.1.1. S",
+     " l’ensemble inutilisable ;\nR = le nombre de jours de retard."
+    ],
+    [
+     "14.1.2. Le montant total des pénalités de retard ne peut exc",
+     "s du marché, de la\ntranche considérée ou du bon de commande."
+    ],
+    [
+     "14.1.3 Le titulaire est exonéré des pénalités dont le montan",
+     "énalités ainsi établies sont appliquées de façon\ncumulative."
+    ],
+    [
+     "16.1.5. Pénalités pour non-respect de la clause d’insertion ",
+     "ations qui permettront de responsabiliser son sous-traitant."
+    ]
+   ],
+   "insurance": [
+    [
+     "Article 9\nAssurances\n9.1. Le titulaire doit contracter les a",
+     "idents ou de dommages causés par l’exécution des prestations"
+    ]
+   ]
+  }
+ },
+ "fr17": {
+  "title": "CCAG Travaux",
+  "ambiguous": [
+   "liability_cap",
+   "assignment",
+   "audit_rights"
+  ],
+  "spans": {
+   "termination_convenience": [
+    [
+     "50.4. Résiliation pour motif d'intérêt général :\nLorsque le ",
+     " à compter\nde la notification de la décision de résiliation."
+    ]
+   ],
+   "penalties": [
+    [
+     "19.2. Pénalités de retard et retenues\n19.2.1. Le titulaire e",
+     " total ne dépasse pas 1 000 euros pour l'ensemble du\nmarché."
+    ],
+    [
+     "19.2.2 Le montant total des pénalités de retard appliquées a",
+     " ou de l’accord cadre hors taxes définis à\nl'article 12.1.1."
+    ],
+    [
+     "20.1.5. Pénalités pour non-respect de la clause d’insertion ",
+     "par le titulaire. Il appartient à ce dernier de prévoir dans"
+    ]
+   ],
+   "insurance": [
+    [
+     "Article 8\nAssurances\n8.1. Assurances du titulaire :\n8.1.1. A",
+     "ques relatifs à l’opération de\nconstruction objet du marché."
+    ]
+   ]
+  }
+ }
+}
