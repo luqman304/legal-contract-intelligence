@@ -8,6 +8,7 @@ import streamlit as st
 
 from contracts_ai.llm import ModelError
 from contracts_ai.parsing import UnreadableDocument
+from contracts_ai.rules import RuleReader
 from contracts_ai.service import NotFound, Refused, get_service
 from contracts_ai.taxonomy import BY_KEY
 
@@ -47,6 +48,12 @@ def quote_block(text: str, label: str) -> None:
     )
 
 
+def rules_note() -> str:
+    score = json.loads((ROOT / "evals" / "offline_results.json").read_text())["baseline"]
+    return (f"This server reads contracts with keyword rules, no language model. On {score['decisions']} labelled "
+            f"decisions they were right {score['accuracy']:.0%} of the time, so check every draft.")
+
+
 def start_page() -> None:
     st.title("Contract review")
     st.write(
@@ -54,8 +61,7 @@ def start_page() -> None:
         "always with the exact passage. A person validates every draft."
     )
     if not service.model_ready:
-        st.warning("The language model is not connected on this server yet. Reading, splitting and searching clauses "
-                   "work; extraction and answers do not.")
+        st.info(rules_note())
     left, right = st.columns([3, 2], gap="large")
     with left:
         upload = st.file_uploader("Contract (PDF, DOCX or TXT, up to 8 MB)", type=["pdf", "docx", "txt"])
@@ -65,9 +71,10 @@ def start_page() -> None:
                 st.rerun()
         if error := st.session_state.pop("upload_error", None):
             st.error(error)
-        st.caption(f"The text is sent to a language model provider when you run the analysis or ask a question. It is "
-                   f"deleted from this server after {service.settings.retention_hours} hours, or at once when you "
-                   "press Delete. Do not upload confidential contracts to this public site.")
+        sent = ("The text is sent to a language model provider when you run the analysis or ask a question."
+                if service.model_ready else "The text stays on this server.")
+        st.caption(f"{sent} It is deleted after {service.settings.retention_hours} hours, or at once when you press "
+                   "Delete. Do not upload confidential contracts to this public site.")
     with right:
         st.write("**Or open a public contract**")
         for label, filename in SAMPLES.items():
@@ -85,21 +92,22 @@ def findings_tab(view: dict, labels: dict[str, str]) -> None:
     if view["status"] in ("new", "failed"):
         if view["error"]:
             st.error(view["error"])
-        if st.button("Extract clauses and risks", type="primary", disabled=not service.model_ready):
+        if st.button("Extract clauses and risks", type="primary"):
             try:
                 with st.spinner("Reading the whole contract. This can take a minute."):
                     service.analyse(view["id"], visitor())
             except (Refused, ModelError):
                 pass  # stored on the contract and shown after the rerun
             st.rerun()
-        if not service.model_ready:
-            st.info("The language model is not connected on this server yet. Try the clause search instead.")
         return
     if view["status"] == "analysing":
         st.info("The analysis is running. Refresh in a moment.")
         return
     language = view["language"]
     st.subheader("Points of attention")
+    if view["reader"] == RuleReader.name:
+        st.caption("Read by keyword rules, which miss about 3 clauses in 10. Search the contract before you rely on "
+                   "a clause being reported as not found.")
     if not view["risks"]:
         st.write("No rule was triggered.")
     for risk in view["risks"]:
@@ -138,9 +146,9 @@ def questions_tab(view: dict, labels: dict[str, str]) -> None:
     with st.form("ask", clear_on_submit=True, border=False):
         question = st.text_input("Question about this contract", max_chars=500,
                                  placeholder="How much notice is needed to end the contract?")
-        sent = st.form_submit_button("Ask", type="primary", disabled=not service.model_ready)
+        sent = st.form_submit_button("Ask", type="primary")
     if not service.model_ready:
-        st.info("Questions need the language model, which is not connected on this server yet.")
+        st.caption("Without a language model, you get the closest passages instead of a written answer.")
     if sent and len(question.strip()) >= 5:
         try:
             with st.spinner("Searching the contract"):

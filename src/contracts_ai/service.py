@@ -11,6 +11,7 @@ from .index import ClauseIndex
 from .llm import ContractModel, ModelError
 from .parsing import Clause, UnreadableDocument, detect_language, read_document, split_clauses
 from .risks import assess
+from .rules import RuleReader
 from .store import Store
 from .taxonomy import BY_KEY
 
@@ -30,7 +31,7 @@ class Refused(RuntimeError):
 
 
 class Service:
-    def __init__(self, settings: Settings, model: ContractModel | None = None):
+    def __init__(self, settings: Settings, model: ContractModel | RuleReader | None = None):
         self.settings = settings
         self.store = Store(settings.data_dir / "contracts.db")
         self.index = ClauseIndex(settings.qdrant_url, settings.dense_model if settings.use_dense else None)
@@ -44,19 +45,22 @@ class Service:
 
     @property
     def model_ready(self) -> bool:
-        return self._model is not None or self.settings.anthropic_api_key is not None
+        """True with a language model. Without one, the keyword rules read the contract."""
+        return isinstance(self._model, ContractModel) or self.settings.anthropic_api_key is not None
 
-    def _call(self, client: str, run: Callable[[ContractModel], tuple[Any, float]]) -> Any:
-        """Every model call passes here, so the budget and rate limit cannot be bypassed."""
-        if not self.model_ready:
-            raise Refused("No model key is configured on this server.", 503)
+    @property
+    def reader(self) -> str:
+        return self.settings.model if self.model_ready else RuleReader.name
+
+    def _call(self, client: str, run: Callable[[ContractModel | RuleReader], tuple[Any, float]]) -> Any:
+        """Every reading passes here, so the budget and rate limit cannot be bypassed."""
         with self._slots:
             if self.store.calls_last_hour(client) >= self.settings.requests_per_ip_per_hour:
                 raise Refused("Hourly limit reached. Try again later.", 429)
             if self.store.spent_today() >= self.settings.daily_budget_usd:
                 raise Refused("Today's model budget is used up. It resets at midnight UTC.", 429)
             if self._model is None:
-                self._model = ContractModel(self.settings)
+                self._model = ContractModel(self.settings) if self.model_ready else RuleReader()
             try:
                 result, cost = run(self._model)
             except ModelError as exc:
@@ -92,13 +96,11 @@ class Service:
 
     def analyse(self, contract_id: str, client: str) -> None:
         self._contract(contract_id)
-        if not self.model_ready:
-            raise Refused("No model key is configured on this server.", 503)
         if not self.store.begin_analysis(contract_id):
             raise Refused("This contract was already analysed or is being analysed.", 409)
         clauses = self.clauses(contract_id)
 
-        def run(model: ContractModel) -> tuple[tuple, float]:
+        def run(model: ContractModel | RuleReader) -> tuple[tuple, float]:
             result = model.extract(clauses)
             return result, result[-1]
 
@@ -115,7 +117,7 @@ class Service:
         findings = self.store.findings(contract_id)
         analysed = contract["status"] == "analysed"
         return {
-            "id": contract_id, "name": contract["name"], "language": contract["language"],
+            "id": contract_id, "name": contract["name"], "language": contract["language"], "reader": self.reader,
             "status": contract["status"], "error": contract["error"], "findings": findings,
             "unverifiable_dropped": contract["rejected"], "analysis_cost_usd": contract["analysis_cost"],
             "risks": [f.dict() for f in assess(findings)] if analysed else [],
@@ -145,11 +147,11 @@ class Service:
         # Both searches matter: the model's legal vocabulary, and the user's own words such as names and amounts.
         excerpts = {c.id: c for q in (terms, question) for c in self.search(contract_id, q)}
         if not excerpts:
-            return {"answerable": False, "sentences": [], "removed_sentences": 0, "searched": []}
+            return {"answerable": False, "sentences": [], "removed_sentences": 0, "searched": [], "reader": self.reader}
         ordered = sorted(excerpts.values(), key=lambda c: c.start)
         answer = self._call(client, lambda m: m.answer(question, ordered))
         self.store.log(contract_id, "question", question[:300])
-        return {**answer, "searched": [c.id for c in ordered]}
+        return {**answer, "searched": [c.id for c in ordered], "reader": self.reader}
 
     def report(self, contract_id: str) -> str:
         view = self.view(contract_id)

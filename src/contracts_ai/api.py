@@ -48,7 +48,7 @@ def create_api() -> FastAPI:
 
     @api.get("/status")
     def status(service: Backend) -> dict:
-        return {"status": "ok", "model_ready": service.model_ready, "model": service.settings.model}
+        return {"status": "ok", "model_ready": service.model_ready, "reader": service.reader}
 
     @api.post("/contracts", status_code=201)
     def upload(service: Backend, file: Annotated[UploadFile, File()]) -> dict:
@@ -78,8 +78,6 @@ def create_api() -> FastAPI:
         current = service.view(contract_id)["status"]
         if current not in ("new", "failed"):
             raise Refused("This contract was already analysed or is being analysed.", 409)
-        if not service.model_ready:
-            raise Refused("No model key is configured on this server.", 503)
 
         def run() -> None:
             try:

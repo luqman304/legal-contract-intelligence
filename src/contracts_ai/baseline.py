@@ -21,7 +21,7 @@ RULES = {
     "renewal": (
         r"(?:automatically|successive)[^.]{0,80}(?:renew|extend)|renewal term|renew(?:ed)? for|tacite reconduction"),
     "governing_law": (
-        r"(?:governed by|construed (?:in accordance )?(?:with|under))[^.]{0,120}laws?"
+        r"(?:governed|construed|enforced)[^.]{0,60}(?:by|under|with)[^.]{0,120}laws?\b"
         r"|(?:droit applicable|régi par (?:le droit|la loi))"),
     "assignment": (
         r"(?:not|neither party)[^.]{0,100}(?:assign|transfer)[^.]{0,200}(?:consent|approval)"

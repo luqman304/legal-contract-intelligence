@@ -45,13 +45,18 @@ def test_api_workflow(client):
     assert api.delete(path).status_code == 204 and api.get(path).status_code == 404
 
 
-def test_without_a_key_reading_works_and_model_calls_say_why(client):
+def test_without_a_key_the_rules_read_the_contract(client):
     api = client()
-    assert api.get("/status").json()["model_ready"] is False
+    assert api.get("/status").json() == {"status": "ok", "model_ready": False, "reader": "keyword rules"}
     path = f"/contracts/{upload(api).json()['id']}"
-    for response in (api.post(f"{path}/analysis"),
-                     api.post(f"{path}/questions", json={"question": "How much notice?"})):
-        assert response.status_code == 503 and "key" in response.json()["detail"]
+    assert api.post(f"{path}/analysis").status_code == 202
+    for _ in range(100):
+        if (view := api.get(path).json())["status"] != "analysing":
+            break
+        time.sleep(0.02)
+    assert view["status"] == "analysed" and view["findings"] and view["analysis_cost_usd"] == 0
+    answer = api.post(f"{path}/questions", json={"question": "How much notice to terminate?"}).json()
+    assert "ten (10) days" in answer["sentences"][0]["citations"][0]["text"]
 
 
 def test_bad_input(client):

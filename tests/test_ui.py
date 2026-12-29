@@ -24,13 +24,17 @@ def button(page, text):
     return next(b for b in page.button if b.label.startswith(text))
 
 
-def test_without_a_key_the_samples_can_be_opened_and_searched(page):
+def test_without_a_key_the_whole_workflow_runs_on_the_rules(page):
     ui, _ = page()
-    assert not ui.exception and "not connected" in ui.warning[0].value
+    assert not ui.exception and "keyword rules" in ui.info[0].value
     for label in ("English sample", "French sample"):
         button(ui, label).click().run()
         assert not ui.exception
-        assert button(ui, "Extract").disabled and button(ui, "Ask").disabled
+        button(ui, "Extract").click().run()
+        assert not ui.exception and button(ui, "Accept").disabled and "keyword rules" in ui.caption[1].value
+        ui.text_input[1].input("How much notice is needed to end the contract?")
+        button(ui, "Ask").click().run()
+        assert not ui.exception and any("losest passage" in t.value or "le plus proche" in t.value for t in ui.text)
         next(t for t in ui.text_input if t.label == "Search the clauses").input("indemnité liability").run()
         assert not ui.exception and "best matches" in " ".join(c.value for c in ui.caption)
         button(ui, "Open another").click().run()
