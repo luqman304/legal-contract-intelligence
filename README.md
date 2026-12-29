@@ -4,6 +4,10 @@ Reads a contract in French or English, drafts its key clauses, flags risks and a
 
 **Live:** https://legal-contract-intelligence.onrender.com (free hosting: the first visit can take a minute to wake up) · **API docs:** [/api/docs](https://legal-contract-intelligence.onrender.com/api/docs)
 
+![Risks and drafted clauses for a public hosting agreement, on the live site](docs/live.jpg)
+
+The live server has no model key yet, so it reads contracts with the [keyword rules](src/contracts_ai/baseline.py) scored below, and says so on the page. Risk rules, quote checks, search and review are the same in both modes. With a key, a language model drafts the clauses and answers questions in full sentences.
+
 ## What it does
 
 1. **Reads** PDF, DOCX or TXT and splits the text into numbered clauses with exact character positions.
@@ -33,7 +37,7 @@ The test set has 50 documents: 33 English commercial contracts and 17 French one
 
 | Extractor | Correct decisions | 95% interval |
 |---|---|---|
-| Keyword rules (baseline) | 79.8% of 372 | 73.9% to 85.4% |
+| Keyword rules, used on the live site | 81.2% of 372 | 75.5% to 86.6% |
 | Language model | not measured yet | |
 
 The model run needs an API key and will be published here whatever the score. The target is 90%.
@@ -52,7 +56,7 @@ Dense vectors did not help, on this set or on the 20 development contracts, so t
 
 - **The French labels are not expert labels.** They were drafted with AI assistance from the clause texts and have not been checked by a lawyer. The English labels come from legal experts (CUAD).
 - **The French documents are official model contracts and general conditions**, not signed private contracts. Most come from one family (transport), so they resemble each other.
-- **The baseline's French score (95%) is optimistic.** There is no French development set, so its French rules were written after reading those documents. Its English score is 73%.
+- **The baseline's French score (95%) is optimistic.** There is no French development set, so its French rules were written after reading those documents. Its English score is 75%.
 - 28 of the 400 decisions are not scored because the clause is ambiguous under the definitions. They are listed in [`french_labels.json`](evals/french_labels.json).
 - Scanned PDFs need OCR first. This tool is not legal advice.
 
@@ -61,11 +65,11 @@ Dense vectors did not help, on this set or on the 20 development contracts, so t
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -e '.[dev]'
-cp .env.example .env        # add ANTHROPIC_API_KEY
+cp .env.example .env        # optional: ANTHROPIC_API_KEY for the language model
 uvicorn contracts_ai.app:app
 ```
 
-Open http://localhost:8000. Without a key, reading, splitting and search work, and the app says that extraction and answers are off.
+Open http://localhost:8000. Without a key, the keyword rules do the extraction and questions return the matching passages.
 
 ```bash
 pytest -q
